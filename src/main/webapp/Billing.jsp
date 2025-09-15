@@ -583,7 +583,7 @@
                         <span>Generate Bill</span>
                     </button>
                 </form>
-                <a href="client.jsp" class="btn-action btn-home">
+                <a href="Client.jsp" class="btn-action btn-home">
                     <i class="fas fa-home"></i>
                     <span>Back to Home</span>
                 </a>

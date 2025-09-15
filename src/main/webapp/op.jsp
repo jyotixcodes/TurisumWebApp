@@ -904,7 +904,7 @@
 
 <!-- Popular Places Section -->
 <section id="popular" class="container fade-in">
-    <h2 class="section-title">🇮🇳 Popular Places in India</h2>
+    <h2 class="section-title">5Popular Places in India</h2>
 
     <div id="placesCarousel" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">

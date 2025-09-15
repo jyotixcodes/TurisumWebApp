@@ -460,7 +460,7 @@
                     <input type="submit" class="btn-tour btn-delete" value="Delete Tour"/>
                 </form>
 
-                <form action="SearchTour.jsp" method="post">
+                <form action="SearchTours.jsp" method="post">
                     <input type="submit" class="btn-tour btn-search" value="Search Tour"/>
                 </form>
                 

@@ -542,7 +542,7 @@
                     <input type="date" class="form-control" id="travelDate" name="travelDate" required>
                 </div>
 
-                <!-- DEPARTURE TIME -->
+                <!-- DEPARTURE TIMEE -->
                 <div class="mb-3 text-start">
                     <label for="departure_time" class="form-label">
                         <i class="fas fa-clock"></i> Departure Time

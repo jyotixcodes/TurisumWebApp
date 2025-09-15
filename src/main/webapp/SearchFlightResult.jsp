@@ -543,7 +543,7 @@
                             <span class="date-time"><%=landing%></span>
                         </td>
                         <td class="text-center">
-                            <span class="price-badge">₹<%= String.format("%.2f", price) %></span>
+                            <span class="price-badge"><%= String.format("%.2f", price) %></span>
                         </td>
                     </tr>
                 <%

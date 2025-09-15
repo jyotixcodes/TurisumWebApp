@@ -11,6 +11,7 @@ public class TourDao {
     private Connection cn = null;
     private PreparedStatement ps = null;
 
+    // SQL Queries
     private String SELECT_ALL = "SELECT * FROM tours ORDER BY id DESC";
     private String SELECT_BY_ID = "SELECT * FROM tours WHERE id = ?";
     private String INSERT_TOUR = "INSERT INTO tours (name, duration, price, description, location, image_url, category, max_capacity, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -18,6 +19,118 @@ public class TourDao {
     private String DELETE_TOUR = "DELETE FROM tours WHERE id = ?";
     private String SELECT_PAGINATED = "SELECT * FROM tours WHERE is_active = TRUE ORDER BY id DESC LIMIT ?, ?";
     private String COUNT_TOURS = "SELECT COUNT(*) as total FROM tours WHERE is_active = TRUE";
+    private String SELECT_SEARCH = "SELECT * FROM tours WHERE (name LIKE ? OR description LIKE ? OR location LIKE ?) AND is_active = TRUE ORDER BY id DESC";
+    private String SELECT_ACTIVE = "SELECT * FROM tours WHERE is_active = TRUE ORDER BY id DESC";
+
+    // ==================== SEARCH METHODS (Added for JSP compatibility) ====================
+    
+    /**
+     * Search tours by query - searches name, description, and location
+     * @param query Search term
+     * @return List of matching tours
+     */
+    public List<TourDto> searchTours(String query) {
+        List<TourDto> tours = new ArrayList<>();
+        try {
+            Connection con = new ConnectionUtilities().getconn();
+            PreparedStatement ps = con.prepareStatement(SELECT_SEARCH);
+            String pattern = "%" + query + "%";
+            ps.setString(1, pattern);
+            ps.setString(2, pattern);
+            ps.setString(3, pattern);
+            
+            ResultSet rs = ps.executeQuery();
+            
+            while(rs.next()) {
+                TourDto tour = mapResultSetToTour(rs);
+                tours.add(tour);
+            }
+            
+            rs.close();
+            ps.close();
+            con.close();
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return tours;
+    }
+    
+    /**
+     * Get all active tours as List<TourDto>
+     * @return List of all active tours
+     */
+    public List<TourDto> getAllToursList() {
+        List<TourDto> tours = new ArrayList<>();
+        try {
+            Connection con = new ConnectionUtilities().getconn();
+            PreparedStatement ps = con.prepareStatement(SELECT_ACTIVE);
+            ResultSet rs = ps.executeQuery();
+            
+            while(rs.next()) {
+                TourDto tour = mapResultSetToTour(rs);
+                tours.add(tour);
+            }
+            
+            rs.close();
+            ps.close();
+            con.close();
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return tours;
+    }
+    
+    /**
+     * Get tour by ID as TourDto object
+     * @param id Tour ID
+     * @return TourDto object or null if not found
+     */
+    public TourDto getTourByIdAsDto(int id) {
+        TourDto tour = null;
+        try {
+            Connection con = new ConnectionUtilities().getconn();
+            PreparedStatement ps = con.prepareStatement(SELECT_BY_ID);
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            
+            if(rs.next()) {
+                tour = mapResultSetToTour(rs);
+            }
+            
+            rs.close();
+            ps.close();
+            con.close();
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return tour;
+    }
+    
+    /**
+     * Helper method to map ResultSet to TourDto
+     * @param rs ResultSet from database query
+     * @return TourDto object
+     * @throws SQLException
+     */
+    private TourDto mapResultSetToTour(ResultSet rs) throws SQLException {
+        TourDto tour = new TourDto();
+        tour.setId(rs.getInt("id"));
+        tour.setName(rs.getString("name"));
+        tour.setDuration(rs.getInt("duration"));
+        tour.setPrice(rs.getDouble("price"));
+        tour.setDescription(rs.getString("description"));
+        tour.setLocation(rs.getString("location"));
+        tour.setImageUrl(rs.getString("image_url"));
+        tour.setCategory(rs.getString("category"));
+        tour.setMaxCapacity(rs.getInt("max_capacity"));
+        tour.setActive(rs.getBoolean("is_active"));
+        return tour;
+    }
+
+    // ==================== EXISTING METHODS (Your original code) ====================
 
     public ResultSet getAllTours() {
         ResultSet rs = null;

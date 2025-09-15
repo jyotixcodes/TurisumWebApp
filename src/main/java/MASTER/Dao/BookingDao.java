@@ -66,7 +66,7 @@ public class BookingDao {
                     booking.setItemName(item.getItemName());
                     
                     if ("hotel".equalsIgnoreCase(item.getBookingType())) {
-                        booking.setAdults(item.getAdultQty());
+                        booking.setAdults(item.getCapacityAdults());
                         booking.setChildren(item.getChildQty());
                         booking.setQuantity(item.getNights());
                     } else {
